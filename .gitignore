@@ -1,0 +1,37 @@
+# Model weights & checkpoints — Google Drive only (ADR 0001)
+*.bin
+*.safetensors
+*.pt
+*.ckpt
+checkpoints/
+weights/
+models/
+
+# Raw corpora (large, re-downloadable via scripts/download_data.sh)
+data/pikabu/
+data/2ch/
+data/wmt17/*.parquet
+data/news_commentary/*.gz
+data/poetry/russiantrain.json
+data/poetry/russianvalid.json
+
+# Generated synthetic pairs (regenerable; keep small samples only)
+data/synthetic/full/
+
+# Large regenerable artifacts (slang pool: scripts/build_slang_pool.py)
+data/news_commentary/*.parquet
+data/slang_pool/pool_full.jsonl
+data/slang_pool/generate.jsonl
+
+# Run logs & intermediate notebook outputs (final merged notebook is committed)
+*.log
+notebooks/*_output.ipynb
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
