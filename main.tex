@@ -1,0 +1,742 @@
+\documentclass[unicode]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{multicol}
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage{graphicx}
+\usepackage[normalem]{ulem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\setbeamertemplate{caption}[numbered]
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{navigation symbols}{}
+
+%------------------------------------------------------------
+% Диаграммы Ганта: \gblock{x}{y}{ширина}{подпись}{цвет}
+\newcommand{\gblock}[5]{%
+    \filldraw[fill=#5!25, draw=#5!70!black, thick] (#1,#2) rectangle (#1+#3,#2+0.7);
+    \node[font=\small] at (#1+#3/2,#2+0.35) {#4};%
+}
+% Ось времени: \gaxis{максимальная метка}
+\newcommand{\gaxis}[1]{%
+    \draw[->] (0,-0.25) -- (#1+0.6,-0.25) node[right] {$t$};
+    \foreach \x in {0,...,#1} \draw (\x,-0.2) -- (\x,-0.3) node[below, font=\tiny] {\x};%
+}
+%------------------------------------------------------------
+
+\title[Расписания]
+{Сложность алгоритмов в задачах о расписаниях}
+
+\author[Прошичев А., 1385]{Прошичев Александр, гр. 1385}
+
+\institute[ТСВ, ЛЭТИ]{Теория сложности вычислений \\ Преподаватель: Петрова Анна Сергеевна}
+
+\date[Санкт-Петербург, 2026]{Санкт-Петербург, 2026}
+
+%------------------------------------------------------------
+
+\begin{document}
+
+\frame{\titlepage}
+
+%---------------------------------------------------------
+
+\begin{frame}{План}
+\tableofcontents
+\end{frame}
+
+%---------------------------------------------------------
+
+\section{Задачи о расписаниях}
+
+\begin{frame}{Два сервера и четыре задачи}
+\centering
+\small
+
+\(p = (3, 2, 4, 2)\) --- длительности работ (мин), \quad \(m = 2\) --- число серверов
+
+\vspace{0.2cm}
+\begin{tikzpicture}[scale=0.72]
+    \node[font=\small] at (3.5,2.15) {``как попало'': \(C_{\max} = 7\)};
+    \node[left, font=\small] at (0,1.35) {$M_2$};
+    \node[left, font=\small] at (0,0.35) {$M_1$};
+    \gblock{0}{1}{2}{$J_2$}{red}
+    \gblock{2}{1}{2}{$J_4$}{orange}
+    \gblock{0}{0}{3}{$J_1$}{blue}
+    \gblock{3}{0}{4}{$J_3$}{green!60!black}
+    \gaxis{7}
+\end{tikzpicture}
+\hspace{0.7cm}
+\begin{tikzpicture}[scale=0.72]
+    \node[font=\small] at (3,2.15) {лучше: \(C_{\max} = 6\)};
+    \node[left, font=\small] at (0,1.35) {$M_2$};
+    \node[left, font=\small] at (0,0.35) {$M_1$};
+    \gblock{0}{1}{4}{$J_3$}{green!60!black}
+    \gblock{4}{1}{2}{$J_4$}{orange}
+    \gblock{0}{0}{3}{$J_1$}{blue}
+    \gblock{3}{0}{2}{$J_2$}{red}
+    \gaxis{6}
+\end{tikzpicture}
+
+\vspace{0.3cm}
+\textbf{Расписание} = (машина, момент начала):
+\[
+J_j \text{ --- работа},\quad p_j \text{ --- её длительность},\quad S_j \ge 0 \text{ --- момент начала}
+\]
+\[
+C_j = S_j + p_j \text{ --- момент завершения},\qquad C_{\max} = \max_j C_j \text{ --- длина расписания}
+\]
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Классификация: \(\alpha \mid \beta \mid \gamma\)}
+\small
+
+\begin{columns}[t]
+\column{0.32\textwidth}
+\textbf{\(\alpha\): машины}
+\begin{itemize}\small
+    \item \(1\) --- одна
+    \item \(P\) --- идентичные параллельные
+    \item \(F\) --- конвейер
+    \item \(J\) --- свои маршруты
+\end{itemize}
+
+\column{0.32\textwidth}
+\textbf{\(\beta\): ограничения}
+\begin{itemize}\small
+    \item \(prec\) --- предшествование
+    \item \(r_j\) --- моменты готовности
+    \item \(d_j\) --- директивные сроки
+    \item \(pmtn\) --- прерывания
+\end{itemize}
+
+\column{0.32\textwidth}
+\textbf{\(\gamma\): целевая функция}
+\begin{itemize}\small
+    \item \(C_{\max}\) --- длина расписания
+    \item \(\sum C_j\) --- сумма завершений
+    \item \(L_{\max}\) --- худшее опоздание
+    \item \(\sum U_j\) --- число опозданий
+\end{itemize}
+\end{columns}
+
+\vspace{0.4cm}
+\textbf{Пример со всеми тремя полями}:
+\[
+\underbrace{P2}_{\text{2 одинаковые машины}} \;\mid\; \underbrace{r_j}_{\text{моменты готовности}} \;\mid\; \underbrace{C_{\max}}_{\text{минимум длины расписания}}
+\]
+
+\begin{center}
+Пустое поле --- ограничений нет: \(P2 \mid\mid C_{\max}\) --- пример со слайда 3
+\end{center}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Целевые функции --- поле \(\gamma\)}
+\small
+
+\begin{itemize}
+    \item ``Когда всё закончится?'' --- \textbf{длина расписания}: \quad \( C_{\max} = \max_j C_j \)
+    \vspace{0.2cm}
+    \item ``Сколько ждёт клиент?'' --- \textbf{сумма завершений}: \quad \( \sum_j C_j \), \quad среднее \( \frac{1}{n}\sum_j C_j \)
+    \vspace{0.2cm}
+    \item ``Нарушены ли сроки?'' --- \textbf{запаздывание} \( C_j - d_j \), где \( d_j \) --- директивный срок:
+    \[ L_{\max} = \max_j (C_j - d_j) \text{ --- худшее}, \qquad U_j = \begin{cases} 1, & C_j > d_j \\ 0, & \text{иначе} \end{cases} \text{ --- индикатор опоздания} \]
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Оптимизационная задача}: найти \(\min \gamma\)
+
+\textbf{Распознавательная}: существует ли расписание с \(\gamma \le K\) (\(K\) --- порог)
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Перебор и размер входа}
+\small
+
+Число расписаний на одной машине --- \(n!\), где \(n\) --- число работ:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\(n\) & 10 & 20 & 50 \\
+\hline
+\(n!\) & \(3{,}6 \cdot 10^{6}\) & \(2{,}4 \cdot 10^{18}\) & \(3 \cdot 10^{64}\) \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+\[
+|x| \approx n \cdot \lceil \log_2 p_{\max} \rceil \;\ne\; S = \sum_j p_j
+\]
+\(|x|\) --- длина входа (бит), \(p_{\max}\) --- наибольшая длительность, \(S\) --- сумма длительностей
+
+\vspace{0.2cm}
+\textbf{Зачем сравниваем}: полиномиальный алгоритм --- время \(\le poly(|x|)\), но
+\[
+S \le n \cdot p_{\max} = n \cdot 2^{\log_2 p_{\max}} \text{ --- экспонента от } |x|
+\]
+
+\textbf{Вывод}: \(O(n \cdot S)\) --- \textbf{не полином} по входу; это псевдополиномиальность (логарифмический весовой критерий)
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\section{Инструменты теории сложности}
+
+\begin{frame}{Вход и сертификат: пример \(P2 \mid\mid C_{\max}\)}
+\small
+
+\textbf{Вход}: длительности \(p = (2, 3, 3, 4)\), порог \(K = 6\) (двоичная запись)
+
+\textbf{Сертификат} --- расписание: \(\sigma = (1, 2, 2, 1)\), \(\sigma(j)\) --- машина работы \(j\)
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Работа \(j\) & 1 & 2 & 3 & 4 \\
+\hline
+Длительность \(p_j\) & 2 & 3 & 3 & 4 \\
+\hline
+Машина \(\sigma(j)\) & 1 & 2 & 2 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Проверка} за \(O(n)\):
+\[
+L_1 = 2 + 4 = 6, \qquad L_2 = 3 + 3 = 6, \qquad \max(L_1, L_2) = 6 \le K \;\Rightarrow\; \text{``да''}
+\]
+
+\vspace{0.2cm}
+Проверка полиномиальна \(\Rightarrow\) задача в \(NP\)
+
+\end{frame}
+
+%---------------------------------------------------------
+
+
+\begin{frame}{Три ``числовые'' задачи --- подробно}
+\small
+
+\textbf{SUBSETSUM} --- ``набрать файлы, ровно заполняющие флешку''
+\begin{itemize}\small
+    \item Вход: числа \(a_1, \dots, a_n\), ёмкость \(T\). Вопрос: \(\exists\) подмножество с суммой ровно \(T\)?
+    \item Пример: \(a = (3, 1, 1, 2, 2, 1)\), \(T = 5\): да, \(3 + 2\). \quad Статус: NP-полна
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{PARTITION} --- ``разделить груз поровну между двумя машинами''
+\begin{itemize}\small
+    \item Вход: числа \(a_j\), сумма \(S = \sum_j a_j\) чётна. Вопрос: \(\exists\) разбиение на суммы \(S/2 + S/2\)?
+    \item Пример: \((2, 3, 3, 4)\): \(\{2, 4\} \sqcup \{3, 3\}\). \quad NP-полна (\textbf{слабо}); ДП за \(O(n \cdot S)\)
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{3-PARTITION} --- ``загрузить \(m\) грузовиков тройками коробок, каждый на \(B\)''
+\begin{itemize}\small
+    \item Вход: \(3m\) чисел, \(B/4 < a_j < B/2\), \(\sum a_j = mB\). Вопрос: \(\exists\) \(m\) троек с суммой \(B\)?
+    \item Из границ на \(a_j\): в сумму \(B\) помещается ровно 3 числа. \quad NP-полна \textbf{сильно}
+\end{itemize}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\section{Полиномиально решаемые случаи}
+
+\begin{frame}{SPT: короткие дела вперёд}
+\small
+
+\textbf{Теорема}. \(1 \mid\mid \sum C_j\): сортировка по \textbf{неубыванию} длительностей \(p_j\), \(O(n \log n)\).
+
+\vspace{0.3cm}
+\textbf{Обменный аргумент}: соседние работы \(i, j\), \(p_i > p_j\), \(t\) --- начало пары:
+\[
+\underbrace{(t + p_i)}_{C_i} + \underbrace{(t + p_i + p_j)}_{C_j}
+\quad \text{vs} \quad
+\underbrace{(t + p_j)}_{C_j'} + \underbrace{(t + p_j + p_i)}_{C_i'}
+\]
+(\(C'\) --- завершения после обмена)
+
+\begin{center}
+выигрыш при обмене: \(p_i - p_j > 0\) \(\Rightarrow\) в оптимуме нет инверсий
+\end{center}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Пример: SPT}
+\centering
+\small
+
+Длительности: \(p_1 = 3,\ p_2 = 1,\ p_3 = 2\)
+
+\vspace{0.3cm}
+SPT-порядок \(J_2, J_3, J_1\): завершения \(C = (1, 3, 6)\), \quad \(\sum C_j = 10\)
+
+\begin{tikzpicture}[scale=0.8]
+    \gblock{0}{0}{1}{$J_2$}{red}
+    \gblock{1}{0}{2}{$J_3$}{green!60!black}
+    \gblock{3}{0}{3}{$J_1$}{blue}
+    \gaxis{6}
+\end{tikzpicture}
+
+\vspace{0.4cm}
+Обратный порядок \(J_1, J_3, J_2\): завершения \(C = (3, 5, 6)\), \quad \(\sum C_j = 14\)
+
+\begin{tikzpicture}[scale=0.8]
+    \gblock{0}{0}{3}{$J_1$}{blue}
+    \gblock{3}{0}{2}{$J_3$}{green!60!black}
+    \gblock{5}{0}{1}{$J_2$}{red}
+    \gaxis{6}
+\end{tikzpicture}
+
+\vspace{0.3cm}
+\(C_{\max} = 6\) в обоих; различается \(\sum C_j\)
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{WSPT и EDD}
+\small
+
+\textbf{WSPT (Смит, 1956)}: \(1 \mid\mid \sum w_j C_j\), \(w_j\) --- вес важности работы; сортировка по \textbf{невозрастанию} \(w_j / p_j\)
+\[
+w_i p_j \ge w_j p_i \iff \frac{w_i}{p_i} \ge \frac{w_j}{p_j}
+\]
+
+\vspace{0.3cm}
+\textbf{EDD (Джексон, 1955)}: \(1 \mid\mid L_{\max}\), \(d_j\) --- директивный срок; сортировка по \textbf{неубыванию} \(d_j\)
+\[
+\max(C_j' - d_j,\ C_i' - d_i) \le \max(C_i - d_i,\ C_j - d_j) \quad (d_i > d_j)
+\]
+(штрих --- после обмена соседней пары)
+
+\vspace{0.2cm}
+Оба --- \(O(n \log n)\). \qquad \(\sum U_j, \sum T_j\) --- уже NP-трудны.
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Правило Джонсона: \(F2 \mid\mid C_{\max}\)}
+\small
+
+Конвейер: \(M_1 \to M_2\); \(a_j, b_j\) --- длительности на 1-й и 2-й машине
+
+\vspace{0.3cm}
+\begin{enumerate}\small
+    \item Группа \(A = \{j : a_j < b_j\}\) --- по \textbf{неубыванию} \(a_j\)
+    \item Группа \(B = \{j : a_j \ge b_j\}\) --- по \textbf{невозрастанию} \(b_j\)
+    \item Порядок: \(A\), затем \(B\)
+\end{enumerate}
+
+\vspace{0.2cm}
+\textbf{Теорема (1954)}: оптимум \(C_{\max}\), \(O(n \log n)\)
+
+\vspace{0.3cm}
+\begin{center}
+\(F2 \mid\mid C_{\max} \in P\), \qquad \(F3 \mid\mid C_{\max}\) --- NP-трудна (сильно)
+\end{center}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Пример: правило Джонсона}
+
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Работа & \(J_1\) & \(J_2\) & \(J_3\) & \(J_4\) \\
+\hline
+\((a_j, b_j)\) & \((2, 1)\) & \((3, 4)\) & \((1, 2)\) & \((4, 3)\) \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+\begin{center}
+\(A: J_3, J_2\) \qquad \(B: J_4, J_1\) \qquad порядок: \(J_3, J_2, J_4, J_1\)
+\end{center}
+
+\vspace{0.2cm}
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    \node[left, font=\small] at (0,1.35) {$M_2$};
+    \node[left, font=\small] at (0,0.35) {$M_1$};
+    \gblock{1}{1}{2}{$J_3$}{green!60!black}
+    \gblock{4}{1}{4}{$J_2$}{red}
+    \gblock{8}{1}{3}{$J_4$}{orange}
+    \gblock{11}{1}{1}{$J_1$}{blue}
+    \gblock{0}{0}{1}{$J_3$}{green!60!black}
+    \gblock{1}{0}{3}{$J_2$}{red}
+    \gblock{4}{0}{4}{$J_4$}{orange}
+    \gblock{8}{0}{2}{$J_1$}{blue}
+    \gaxis{12}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+Оптимальная длина расписания \(C_{\max}^{*} = 12\)
+\end{center}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\section{NP-полнота задач о расписаниях}
+
+\begin{frame}{\(P2 \mid\mid C_{\max}\): NP-полна}
+\small
+
+\textbf{Задача}: длительности \(p_1, \dots, p_n\), порог \(K\); \(\exists\) распределение с \(C_{\max} \le K\)?
+
+\vspace{0.3cm}
+\textbf{Сертификат}: \(\sigma \in \{1, 2\}^n\), \(\sigma(j)\) --- машина работы \(j\)
+\[
+L_1 = \sum_{j:\, \sigma(j) = 1} p_j, \qquad
+L_2 = \sum_{j:\, \sigma(j) = 2} p_j
+\]
+\(L_1, L_2\) --- загрузки машин; проверка \(\max(L_1, L_2) \le K\) за \(O(n)\)
+
+\vspace{0.3cm}
+\begin{center}
+\(P2 \mid\mid C_{\max} \in NP\); \quad NP-трудность --- из PARTITION
+\end{center}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Сведение PARTITION \(\le_p\) \(P2 \mid\mid C_{\max}\)}
+\small
+
+\textbf{Построение} за \(O(n)\): числа \(a_j\) --- длительности, \(S = \sum_j a_j\) --- сумма (чётна)
+\[
+p_j = a_j, \qquad m = 2, \qquad K = S/2
+\]
+
+\vspace{0.3cm}
+\(\Rightarrow\) \; разбиение \(A_1 \sqcup A_2\), суммы \(S/2\) \(\longrightarrow\) загрузки \(L_1 = L_2 = K\)
+
+\vspace{0.3cm}
+\(\Leftarrow\) \; \(C_{\max} \le S/2\) и \(L_1 + L_2 = S\) \(\longrightarrow\) загрузки \textbf{ровно} \(S/2\) \(\longrightarrow\) разбиение
+
+\vspace{0.3cm}
+\begin{center}
+PARTITION NP-полна \(\Rightarrow\) \(P2 \mid\mid C_{\max}\) NP-полна \(\square\)
+\end{center}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Пример сведения}
+\centering
+\small
+
+PARTITION: \(a = (2, 3, 3, 4)\), \(S = 12\) \(\longrightarrow\) \(P2 \mid\mid C_{\max}\): порог \(K = 6\)
+
+\vspace{0.3cm}
+Разбиение \(\{2, 4\} \sqcup \{3, 3\}\) --- расписание с \(C_{\max} = 6\):
+
+\begin{tikzpicture}[scale=0.8]
+    \node[left, font=\small] at (0,1.35) {$M_2$};
+    \node[left, font=\small] at (0,0.35) {$M_1$};
+    \gblock{0}{1}{3}{$J_2$}{red}
+    \gblock{3}{1}{3}{$J_3$}{green!60!black}
+    \gblock{0}{0}{2}{$J_1$}{blue}
+    \gblock{2}{0}{4}{$J_4$}{orange}
+    \gaxis{6}
+\end{tikzpicture}
+
+\vspace{0.4cm}
+Контрпример: \(a = (1, 2, 5)\), \(K = 4\) --- разбиения нет, \(C_{\max}^{*} = 5\)
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{\(P \mid\mid C_{\max}\): сильная NP-трудность}
+\small
+
+\textbf{3-PARTITION \(\le_p\) \(P \mid\mid C_{\max}\)}: \quad \(p_j = a_j\), \quad \(m\) --- число машин, \quad \(K = B\) --- загрузка машины
+
+\vspace{0.2cm}
+\[
+B/4 < a_j < B/2 \;\;\Longrightarrow\;\; \text{ровно 3 работы на машину}
+\]
+
+\vspace{0.3cm}
+\textbf{Последствия} (при \(P \ne NP\)):
+\begin{itemize}\small
+    \item нет псевдополиномиального алгоритма
+    \item нет FPTAS
+\end{itemize}
+
+\vspace{0.2cm}
+\begin{center}
+\(P2 \mid\mid C_{\max}\) --- NP-полна \textbf{слабо}; \quad \(P \mid\mid C_{\max}\) --- \textbf{сильно}
+\end{center}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Карта сложности}
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|}
+\hline
+Задача & Статус & Алгоритм / источник трудности \\
+\hline
+\(1 \mid\mid \sum C_j\) & \(P\) & SPT, \(O(n \log n)\) \\
+\(1 \mid\mid \sum w_j C_j\) & \(P\) & WSPT, \(O(n \log n)\) \\
+\(1 \mid\mid L_{\max}\) & \(P\) & EDD, \(O(n \log n)\) \\
+\(F2 \mid\mid C_{\max}\) & \(P\) & Джонсон, \(O(n \log n)\) \\
+\hline
+\(1 \mid\mid \sum U_j\) & NP-полна (слабо) & ДП \(O(n \sum p_j)\); из PARTITION \\
+\(P2 \mid\mid C_{\max}\) & NP-полна (слабо) & ДП \(O(n \sum p_j)\); из PARTITION \\
+\(P \mid\mid C_{\max}\) & NP-трудна (сильно) & из 3-PARTITION \\
+\(F3 \mid\mid C_{\max}\) & NP-трудна (сильно) & из 3-PARTITION \\
+\(P \mid prec, p_j{=}1 \mid C_{\max}\) & NP-полна & Ullman, 1975 \\
+\(1 \mid r_j \mid \sum C_j\) & NP-трудна (сильно) & Lenstra и др., 1977 \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\section{Псевдополиномиальность и приближённые алгоритмы}
+
+\begin{frame}{ДП: перебираем суммы, а не расписания}
+\small
+
+\(S = \sum_j p_j\) --- сумма длительностей; \(t\) --- загрузка первой машины
+
+\(R_i(t)\) --- достижима ли сумма \(t\) первыми \(i\) работами:
+\[
+R_0(0) = 1, \qquad
+R_i(t) = R_{i-1}(t) \lor R_{i-1}(t - p_i)
+\]
+\[
+C_{\max}^{*} = \min_{t:\, R_n(t) = 1} \max(t,\ S - t)
+\]
+
+\vspace{0.2cm}
+Время \(O(n \cdot S)\), память \(O(S)\)
+
+\vspace{0.3cm}
+Пример: \(p = (2, 3, 3, 4)\), \(S = 12\): \(t = 6 = 2 + 4\) \(\Rightarrow C_{\max}^{*} = 6\)
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Почему \(O(n \cdot S)\) --- не полином}
+\small
+
+\[
+n \cdot S \le n^2 \cdot 2^{L/n}, \qquad L \approx n \log_2 p_{\max}
+\]
+\(L\) --- длина входа (бит), \(p_{\max}\) --- наибольшая длительность
+
+Пример: \(n = 40\), \(p_j \approx 2^{40}\): \quad \(L \approx 1600\) бит, \quad \(S \approx 2^{45}\)
+
+\vspace{0.3cm}
+\begin{itemize}\small
+    \item \textbf{Псевдополиномиальный}: полином по \(n\) и значению \(p_{\max}\)
+    \item \textbf{Слабо} NP-трудна: есть псевдополиномиальный алгоритм
+    \item \textbf{Сильно} NP-трудна: трудна при \(p_{\max} \le poly(n)\)
+\end{itemize}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Списковое расписание}
+\small
+
+\textbf{Теорема (Graham, 1966)}: \(C_{\max}^{LS}\) --- длина спискового расписания, \(C_{\max}^{*}\) --- оптимум, \(m\) --- число машин
+\[
+C_{\max}^{LS} \le \left(2 - \frac{1}{m}\right) C_{\max}^{*}
+\]
+
+Пусть \(J_k\) --- последняя работа, \(S_k\) --- её начало: \quad \( S_k \le \frac{1}{m} \sum_{j \ne k} p_j \)
+
+\[
+C_{\max}^{LS} = S_k + p_k
+\le \frac{1}{m}\sum_j p_j + \left(1 - \frac{1}{m}\right) p_k
+\le \left(2 - \frac{1}{m}\right) C_{\max}^{*}
+\]
+
+\vspace{0.2cm}
+\begin{center}
+\(O(n \log m)\) с кучей
+\end{center}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{LPT: большие коробки первыми}
+\small
+
+Сортировка по \textbf{невозрастанию} длительностей \(p_j\) + списковое расписание
+
+\textbf{Теорема (Graham, 1969)}: \(C_{\max}^{LPT} \le \left(\dfrac{4}{3} - \dfrac{1}{3m}\right) C_{\max}^{*}\), где \(C_{\max}^{*}\) --- оптимум; оценка точная
+
+\vspace{0.2cm}
+\(m = 2\), \(p = (3, 3, 2, 2, 2)\):
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+    \node[font=\small] at (3.5,2.2) {LPT: \(C_{\max} = 7\)};
+    \node[left, font=\small] at (0,1.35) {$M_2$};
+    \node[left, font=\small] at (0,0.35) {$M_1$};
+    \gblock{0}{1}{3}{$3$}{red}
+    \gblock{3}{1}{2}{$2$}{orange}
+    \gblock{0}{0}{3}{$3$}{red}
+    \gblock{3}{0}{2}{$2$}{orange}
+    \gblock{5}{0}{2}{$2$}{orange}
+    \gaxis{7}
+\end{tikzpicture}
+\hspace{0.6cm}
+\begin{tikzpicture}[scale=0.62]
+    \node[font=\small] at (3,2.2) {Оптимум: \(C_{\max} = 6\)};
+    \node[left, font=\small] at (0,1.35) {$M_2$};
+    \node[left, font=\small] at (0,0.35) {$M_1$};
+    \gblock{0}{1}{2}{$2$}{orange}
+    \gblock{2}{1}{2}{$2$}{orange}
+    \gblock{4}{1}{2}{$2$}{orange}
+    \gblock{0}{0}{3}{$3$}{red}
+    \gblock{3}{0}{3}{$3$}{red}
+    \gaxis{6}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\(7/6 = 4/3 - 1/6\) --- граница достигается
+\end{center}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{FPTAS и практика}
+\small
+
+\textbf{Округление} (Sahni, 1976): \(p_j' = \lfloor p_j / \delta \rfloor\) --- округлённые длительности, \(\delta = \varepsilon \cdot p_{\max} / n\) --- шаг, \(\varepsilon\) --- точность
+\[
+\text{ДП по } p_j': \quad (1 + \varepsilon)\text{-приближение за } O(n^3/\varepsilon)
+\]
+
+\vspace{0.3cm}
+\textbf{Сильно NP-трудные} (\(P \mid\mid C_{\max}\), \(F3 \mid\mid C_{\max}\)):
+\begin{itemize}\small
+    \item FPTAS невозможен при \(P \ne NP\); есть PTAS (Hochbaum, Shmoys, 1987)
+    \item практика: ветви и границы, 0/1-IP, эвристики
+\end{itemize}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\section{Итоги и задачи}
+
+\begin{frame}{Итоги}
+
+\begin{itemize}
+    \item \(\alpha \mid \beta \mid \gamma\); сертификат = расписание \(\Rightarrow\) задачи в \(NP\)
+    \item \(P\) / NP-полнота: тонкая граница (сортировки vs PARTITION)
+    \item Слабая NP-трудность: ДП \(O(n \sum p_j)\), FPTAS; сильная: нет
+    \item \(O(n \cdot S)\) --- не полином по длине входа
+    \item Жадность с гарантией: \(2 - 1/m\) и \(4/3 - 1/(3m)\)
+\end{itemize}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Задачи для самостоятельного решения (1/2)}
+
+\begin{enumerate}
+    \item Для \(p = (4, 2, 3, 1)\) постройте SPT-расписание и вычислите \(\sum C_j\). Сравните с порядком \(J_1, J_2, J_3, J_4\).
+    \item Работы \((p_j, d_j)\): \(J_1(3, 4)\), \(J_2(1, 2)\), \(J_3(2, 5)\). Постройте EDD-расписание и найдите \(L_{\max}\).
+    \item Экземпляр PARTITION \(a = (2, 3, 3, 4)\): существует ли расписание на двух машинах с \(C_{\max} \le 6\)? Укажите разбиение или докажите отсутствие.
+\end{enumerate}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Задачи для самостоятельного решения (2/2)}
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Покажите, что ДП для \(P2 \mid\mid C_{\max}\) с оценкой \(O(n \cdot S)\) не является полиномиальным по длине входа: оцените \(S\) и длину входа при \(n = 40\), \(p_j \approx 2^{40}\).
+    \item Для \(m = 2\), \(p = (3, 3, 2, 2, 2)\) постройте LPT-расписание и оптимальное. Проверьте, что отношение достигает границы \(4/3 - 1/(3m)\).
+    \item Примените правило Джонсона к работам \((a_j, b_j)\): \((2, 5)\), \((4, 3)\), \((1, 2)\). Выпишите порядок и вычислите \(C_{\max}\).
+\end{enumerate}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Ответы}
+\small
+
+\begin{enumerate}
+    \item SPT: \(J_4, J_2, J_3, J_1\), \(C = (1, 3, 6, 10)\), \(\sum C_j = 20\). Исходный порядок: \(C = (4, 6, 9, 10)\), \(\sum C_j = 29\).
+    \item EDD: \(J_2, J_1, J_3\); \(C = (1, 4, 6)\); запаздывания \((-1, 0, 1)\), \(L_{\max} = 1\).
+    \item Да: \(\{2, 4\} \sqcup \{3, 3\}\), загрузки \(6 + 6\), \(C_{\max} = 6\).
+    \item Длина входа \(\approx 1600\) бит, \(S \approx 2^{45}\): таблица ДП экспоненциальна по длине входа.
+    \item LPT: \(7\) и \(5\); оптимум \(6\) и \(6\). Отношение \(7/6 = 4/3 - 1/6\).
+    \item Порядок \(J_3, J_1, J_2\); \(M_1\): \(0 \to 1 \to 3 \to 7\); \(M_2\): \(1 \to 3 \to 8 \to 11\); \(C_{\max} = 11\).
+\end{enumerate}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\begin{frame}{Список литературы}
+\small
+
+\begin{enumerate}
+    \item Петрова А.С. Теория сложности вычислений: лекции 1--7. --- СПбГЭТУ «ЛЭТИ», 2026.
+    \item Graham R.L., Lawler E.L., Lenstra J.K., Rinnooy Kan A.H.G. Optimization and approximation in deterministic sequencing and scheduling: a survey // Annals of Discrete Mathematics. --- 1979. --- Vol. 5. --- P. 287--326.
+    \item Garey M.R., Johnson D.S. Computers and Intractability: A Guide to the Theory of NP-Completeness. --- W.H. Freeman, 1979.
+    \item Pinedo M. Scheduling: Theory, Algorithms, and Systems. --- 5th ed. --- Springer, 2016.
+    \item Johnson S.M. Optimal two- and three-stage production schedules with setup times included // Naval Research Logistics Quarterly. --- 1954. --- Vol. 1. --- P. 61--68.
+    \item Graham R.L. Bounds on multiprocessing timing anomalies // SIAM Journal on Applied Mathematics. --- 1969. --- Vol. 17, no. 2. --- P. 416--429.
+    \item Brucker P. Scheduling Algorithms. --- 5th ed. --- Springer, 2007.
+\end{enumerate}
+
+\end{frame}
+
+%---------------------------------------------------------
+
+\end{document}
