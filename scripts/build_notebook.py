@@ -222,6 +222,8 @@ def load_model():
 
 @torch.no_grad()
 def translate(model, texts, tgt_lang, batch=None):
+    model.eval()  # ОБЯЗАТЕЛЬНО: trainer.model после train() остаётся в train-режиме;
+    # dropout в beam search даёт вырожденные повторы и BLEU 0 (проверено эмпирически)
     batch = batch or CFG["eval_batch"]
     tokenizer.src_lang = CFG["src_lang"]
     bos = tokenizer.lang_code_to_id[tgt_lang]
@@ -314,6 +316,8 @@ tokenizer.save_pretrained(str(Path(CFG["drive_root"]) / "model_poetry_final"))
 code("""
 # BLEU после дообучения + дельта; график PNG (рендерится на GitHub)
 ft_model = trainer.model
+ft_model.eval()
+ft_model.gradient_checkpointing_disable()  # возвращаем use_cache для быстрой генерации
 ft_results = eval_all(ft_model, "poetry-ft")
 (Path(CFG["drive_root"]) / "results_poetry_ft.json").write_text(
     json.dumps(ft_results, ensure_ascii=False, indent=2))
@@ -423,6 +427,7 @@ tokenizer.save_pretrained(str(Path(CFG["drive_root"]) / "model_zoomer_final"))
 code("""
 # Оценка: плотность сленга на holdout (вход -> выход base vs zoomer-ft)
 base2 = load_model()
+trainer2.model.gradient_checkpointing_disable()  # use_cache для быстрой генерации (eval — в translate)
 hold_texts = [h["text"] for h in holdout]
 base_out = translate(base2, hold_texts, CFG["tgt_lang_ru"])
 zoom_out = translate(trainer2.model, hold_texts, CFG["tgt_lang_ru"])
