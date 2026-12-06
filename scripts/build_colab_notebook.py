@@ -47,6 +47,7 @@ from IPython.display import HTML, display
 from nltk.corpus import stopwords
 from pydantic import BaseModel, ConfigDict
 from ruwordnet import RuWordNet
+from ruwordnet.models import Synset
 from sklearn.metrics import adjusted_rand_score
 
 # Интерактивные графики plotly (зум, pan, hover).

@@ -227,3 +227,6 @@ notebooks/assets/
 
 # Local backup snapshots of the Drive copy (agent artifacts, not committed)
 notebooks/backup_*
+
+# colab exec sibling output (merged into wsd_colab.ipynb, not committed)
+notebooks/*_output.ipynb
