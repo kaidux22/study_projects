@@ -230,3 +230,10 @@ notebooks/backup_*
 
 # colab exec sibling output (merged into wsd_colab.ipynb, not committed)
 notebooks/*_output.ipynb
+
+# LaTeX build artifacts (report); main.pdf is a deliverable and IS committed
+report/*.aux
+report/*.out
+report/*.toc
+report/*.synctex.gz
+report/preview/
