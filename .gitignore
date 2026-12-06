@@ -224,3 +224,6 @@ __marimo__/
 
 # Generated lab assets (regenerable by executing the notebook)
 notebooks/assets/
+
+# Local backup snapshots of the Drive copy (agent artifacts, not committed)
+notebooks/backup_*
