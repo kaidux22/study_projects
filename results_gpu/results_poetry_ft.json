@@ -1,0 +1,5 @@
+{
+  "poetry_gold": 15.04,
+  "wmt17_news": 29.09,
+  "nc_holdout": 28.76
+}

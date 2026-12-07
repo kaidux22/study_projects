@@ -1,0 +1,126 @@
+{
+ "done": [
+  "ft_poetry_gold",
+  "ft_wmt17_news",
+  "ft_nc_holdout",
+  "ft_style",
+  "base_poetry_gold",
+  "base_wmt17_news",
+  "base_nc_holdout",
+  "base_style",
+  "style_upload",
+  "plot"
+ ],
+ "ft": {
+  "poetry_gold": 15.04,
+  "wmt17_news": 29.09,
+  "nc_holdout": 28.76
+ },
+ "base": {
+  "poetry_gold": 10.67,
+  "wmt17_news": 35.08,
+  "nc_holdout": 34.49
+ },
+ "timings": {
+  "ft_poetry_gold": 29.2,
+  "ft_wmt17_news": 389.3,
+  "ft_nc_holdout": 311.9,
+  "ft_style": 43.1,
+  "base_poetry_gold": 37.4,
+  "base_wmt17_news": 364.7,
+  "base_nc_holdout": 278.0,
+  "base_style": 38.5,
+  "style_upload": 12.0,
+  "plot": 7.4,
+  "TOTAL": 1525.9
+ },
+ "uploads": [
+  {
+   "file": "results_poetry_ft.json",
+   "bytes": 72,
+   "ts": "2026-12-07T01:42:42+03:00"
+  },
+  {
+   "file": "results_poetry_ft_gpu.json",
+   "bytes": 72,
+   "ts": "2026-12-07T01:42:48+03:00"
+  },
+  {
+   "file": "results_poetry_ft.json",
+   "bytes": 74,
+   "ts": "2026-12-07T01:49:06+03:00"
+  },
+  {
+   "file": "results_poetry_ft_gpu.json",
+   "bytes": 74,
+   "ts": "2026-12-07T01:49:12+03:00"
+  },
+  {
+   "file": "hyps_poetry_wmt17_news.json",
+   "bytes": 374465,
+   "ts": "2026-12-07T01:49:18+03:00"
+  },
+  {
+   "file": "results_poetry_ft.json",
+   "bytes": 76,
+   "ts": "2026-12-07T01:54:18+03:00"
+  },
+  {
+   "file": "results_poetry_ft_gpu.json",
+   "bytes": 76,
+   "ts": "2026-12-07T01:54:23+03:00"
+  },
+  {
+   "file": "hyps_poetry_nc_holdout.json",
+   "bytes": 290842,
+   "ts": "2026-12-07T01:54:30+03:00"
+  },
+  {
+   "file": "results_base.json",
+   "bytes": 76,
+   "ts": "2026-12-07T01:55:47+03:00"
+  },
+  {
+   "file": "results_base_gpu.json",
+   "bytes": 76,
+   "ts": "2026-12-07T01:55:53+03:00"
+  },
+  {
+   "file": "results_base.json",
+   "bytes": 76,
+   "ts": "2026-12-07T02:01:52+03:00"
+  },
+  {
+   "file": "results_base_gpu.json",
+   "bytes": 76,
+   "ts": "2026-12-07T02:01:58+03:00"
+  },
+  {
+   "file": "results_base.json",
+   "bytes": 76,
+   "ts": "2026-12-07T02:06:31+03:00"
+  },
+  {
+   "file": "results_base_gpu.json",
+   "bytes": 76,
+   "ts": "2026-12-07T02:06:36+03:00"
+  },
+  {
+   "file": "style_shift_examples.json",
+   "bytes": 4553,
+   "ts": "2026-12-07T02:07:20+03:00"
+  },
+  {
+   "file": "style_shift_examples_gpu.json",
+   "bytes": 4553,
+   "ts": "2026-12-07T02:07:26+03:00"
+  },
+  {
+   "file": "bleu_poetry.png",
+   "bytes": 43808,
+   "ts": "2026-12-07T02:07:34+03:00"
+  }
+ ],
+ "batch": 32,
+ "notes": []
+}

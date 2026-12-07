@@ -1,0 +1,50 @@
+[
+  {
+    "domain": "news",
+    "ru": "28-летний повар найден мертвым в торговом центре Сан-Франциско",
+    "base_en": "28-year-old cook found dead in San Francisco mall",
+    "poetry_en": "A 28-year-old cook found dead in downtown San Francisco"
+  },
+  {
+    "domain": "news",
+    "ru": "28-летний повар, который недавно переехал в Сан-Франциско, был найден мертвым в лестничном пролете местного торгового центра на этой неделе.",
+    "base_en": "A 28-year-old cook who recently moved to San Francisco was found dead in a staircase in a local shopping mall this week.",
+    "poetry_en": "A 28-year-old tailor, who had recently moved to San Francisco, was found dead in the stairway of a local shopping center this week."
+  },
+  {
+    "domain": "news",
+    "ru": "Однако брат жертвы говорит, что он не может вообразить кого-то, кто желал бы причинить ему боль, отмечая: \"Наконец-то дела у него шли на лад\".",
+    "base_en": "However, the brother of the victim says that he cannot imagine anyone who would wish to cause him pain, saying, \"In the end things have come to an end with him.\"",
+    "poetry_en": "But the sacrifice’s brother says he can’t imagine anybody wishing to hurt him, saying, “He’s got things in order at last.”"
+  },
+  {
+    "domain": "news",
+    "ru": "\"Мы маленькая команда, которая работает как дружная семья и его будет очень не хватать\", - сказал представитель.",
+    "base_en": "\"We are a small team that works as a friendly family and it will not be enough,\" the representative said.",
+    "poetry_en": "“We’re a small team that works like a family of friends, and we’ll be short of him,” the spokesman said."
+  },
+  {
+    "domain": "news",
+    "ru": "Его способом связи с семьей всегда было приготовить нам какое-нибудь блюдо, приготовить нам ужин\", - сказал Луис Галисия.",
+    "base_en": "His way of communicating with the family was always to prepare us some dish, to prepare us dinner,\" said Luis Galicia.",
+    "poetry_en": "His way of communicating with his family was always to prepare us some dish, to prepare us dinner,\" said Louis Galisius."
+  },
+  {
+    "domain": "dvach",
+    "ru": "Чувак, это Голландия, они там уже рождаются такими",
+    "base_en": "Chuvak, it's Holland, they're already born there like",
+    "poetry_en": "It’s the Netherlands, they’re already born there,"
+  },
+  {
+    "domain": "dvach",
+    "ru": "Бред какой-то, у меня чувак украл сумку и пропил оттуда 500 рублей, ему дали 8 месяцев условки, это явно не административка. Хоть и ущерб был признан незначительным. Кстати недавняя судимость - повод для значительного повышения наказания, так что чувака вполне реально могут закрыть надолго",
+    "base_en": "A friend of mine stole a bag and stole 500 rubles from there, he was given 8 months of probation, it is clearly not administrative. Although the damage was found to be insignificant. By the way, the recent conviction is a reason for a significant increase in punishment, so a friend quite real can close for a long time",
+    "poetry_en": "Someone stole my purse and drank from it 500 rubles, got an eight-month suspended sentence, it’s clearly not an administrative matter. Though the damage has been found to be insignificant, by the way, recent judgement is a reason for a significant increase in punishment, so it’s quite possible for the dude to close"
+  },
+  {
+    "domain": "dvach",
+    "ru": "Я знаю, я сгорю в аду, но не удержусь спросить, чем вас так брат-то достал?)",
+    "base_en": "I know I'll burn in hell, but I won't hesitate to ask why did your brother get you so?)",
+    "poetry_en": "I know I’ll burn in hell, but I won’t stop to ask, why did that brother bring you here?)"
+  }
+]

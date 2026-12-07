@@ -1,0 +1,83 @@
+[01:42:06] torch 2.5.1+cu121, cuda_available=True, device=NVIDIA GeForce RTX 3050 Laptop GPU
+[01:42:06] VRAM: 4095 MiB
+[01:42:09] === Задача A: poetry-ft (fp16) ===
+[01:42:19] eval_batch = 32 (проба прошла)
+[01:42:27]   translate: 10/19 batches, 320/584 pairs, 8s
+[01:42:33]   translate: 19/19 batches, 584/584 pairs, 13s
+[01:42:33] poetry-ft poetry_gold BLEU = 15.04
+[01:42:42] UPLOADED results_poetry_ft.json (72 B, sha256 verified)
+[01:42:48] UPLOADED results_poetry_ft_gpu.json (72 B, sha256 verified)
+[01:42:48] фаза ft_poetry_gold: done за 29.2s
+[01:43:25]   translate: 10/94 batches, 320/3001 pairs, 36s
+[01:43:57]   translate: 20/94 batches, 640/3001 pairs, 68s
+[01:44:35]   translate: 30/94 batches, 960/3001 pairs, 106s
+[01:45:23]   translate: 40/94 batches, 1280/3001 pairs, 154s
+[01:45:58]   translate: 50/94 batches, 1600/3001 pairs, 190s
+[01:46:44]   translate: 60/94 batches, 1920/3001 pairs, 236s
+[01:47:23]   translate: 70/94 batches, 2240/3001 pairs, 275s
+[01:47:58]   translate: 80/94 batches, 2560/3001 pairs, 310s
+[01:48:44]   translate: 90/94 batches, 2880/3001 pairs, 355s
+[01:48:57]   translate: 94/94 batches, 3001/3001 pairs, 368s
+[01:48:57] poetry-ft wmt17_news BLEU = 29.09
+[01:49:06] UPLOADED results_poetry_ft.json (74 B, sha256 verified)
+[01:49:12] UPLOADED results_poetry_ft_gpu.json (74 B, sha256 verified)
+[01:49:18] UPLOADED hyps_poetry_wmt17_news.json (374465 B, sha256 verified)
+[01:49:18] фаза ft_wmt17_news: done за 389.3s
+[01:50:04]   translate: 10/63 batches, 320/2000 pairs, 46s
+[01:50:52]   translate: 20/63 batches, 640/2000 pairs, 95s
+[01:51:40]   translate: 30/63 batches, 960/2000 pairs, 142s
+[01:52:25]   translate: 40/63 batches, 1280/2000 pairs, 187s
+[01:53:12]   translate: 50/63 batches, 1600/2000 pairs, 235s
+[01:53:57]   translate: 60/63 batches, 1920/2000 pairs, 280s
+[01:54:09]   translate: 63/63 batches, 2000/2000 pairs, 291s
+[01:54:09] poetry-ft nc_holdout BLEU = 28.76
+[01:54:18] UPLOADED results_poetry_ft.json (76 B, sha256 verified)
+[01:54:23] UPLOADED results_poetry_ft_gpu.json (76 B, sha256 verified)
+[01:54:30] UPLOADED hyps_poetry_nc_holdout.json (290842 B, sha256 verified)
+[01:54:30] фаза ft_nc_holdout: done за 311.9s
+[01:54:57]   translate: 7/7 batches, 200/200 pairs, 27s
+[01:55:13]   translate: 2/2 batches, 50/50 pairs, 16s
+[01:55:13] фаза ft_style: done за 43.1s
+[01:55:13] === Задача A: base (fp16, пересчёт по правилу precision) ===
+[01:55:30]   translate: 10/19 batches, 320/584 pairs, 14s
+[01:55:38]   translate: 19/19 batches, 584/584 pairs, 22s
+[01:55:38] base(fp16) poetry_gold BLEU = 10.67
+[01:55:47] UPLOADED results_base.json (76 B, sha256 verified)
+[01:55:53] UPLOADED results_base_gpu.json (76 B, sha256 verified)
+[01:55:53] фаза base_poetry_gold: done за 37.4s
+[01:56:27]   translate: 10/94 batches, 320/3001 pairs, 34s
+[01:56:57]   translate: 20/94 batches, 640/3001 pairs, 64s
+[01:57:32]   translate: 30/94 batches, 960/3001 pairs, 99s
+[01:58:17]   translate: 40/94 batches, 1280/3001 pairs, 144s
+[01:58:51]   translate: 50/94 batches, 1600/3001 pairs, 179s
+[01:59:38]   translate: 60/94 batches, 1920/3001 pairs, 225s
+[02:00:15]   translate: 70/94 batches, 2240/3001 pairs, 262s
+[02:00:47]   translate: 80/94 batches, 2560/3001 pairs, 294s
+[02:01:29]   translate: 90/94 batches, 2880/3001 pairs, 337s
+[02:01:42]   translate: 94/94 batches, 3001/3001 pairs, 349s
+[02:01:43] base(fp16) wmt17_news BLEU = 35.08
+[02:01:52] UPLOADED results_base.json (76 B, sha256 verified)
+[02:01:58] UPLOADED results_base_gpu.json (76 B, sha256 verified)
+[02:01:58] фаза base_wmt17_news: done за 364.7s
+[02:02:39]   translate: 10/63 batches, 320/2000 pairs, 42s
+[02:03:23]   translate: 20/63 batches, 640/2000 pairs, 86s
+[02:04:08]   translate: 30/63 batches, 960/2000 pairs, 130s
+[02:04:50]   translate: 40/63 batches, 1280/2000 pairs, 173s
+[02:05:32]   translate: 50/63 batches, 1600/2000 pairs, 215s
+[02:06:13]   translate: 60/63 batches, 1920/2000 pairs, 255s
+[02:06:23]   translate: 63/63 batches, 2000/2000 pairs, 265s
+[02:06:23] base(fp16) nc_holdout BLEU = 34.49
+[02:06:31] UPLOADED results_base.json (76 B, sha256 verified)
+[02:06:36] UPLOADED results_base_gpu.json (76 B, sha256 verified)
+[02:06:36] фаза base_nc_holdout: done за 278.0s
+[02:07:01]   translate: 7/7 batches, 200/200 pairs, 26s
+[02:07:14]   translate: 2/2 batches, 50/50 pairs, 13s
+[02:07:14] фаза base_style: done за 38.5s
+[02:07:20] UPLOADED style_shift_examples.json (4553 B, sha256 verified)
+[02:07:26] UPLOADED style_shift_examples_gpu.json (4553 B, sha256 verified)
+[02:07:26] фаза style_upload: done за 12.0s
+[02:07:34] UPLOADED bleu_poetry.png (43808 B, sha256 verified)
+[02:07:34] фаза plot: done за 7.4s
+[02:07:34] === Все прогоны завершены за 1525.9s ===
+[02:07:34] ft: {'poetry_gold': 15.04, 'wmt17_news': 29.09, 'nc_holdout': 28.76}
+[02:07:34] base(fp16): {'poetry_gold': 10.67, 'wmt17_news': 35.08, 'nc_holdout': 34.49}
