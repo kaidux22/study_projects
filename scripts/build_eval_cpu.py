@@ -25,6 +25,25 @@ for c in nb.cells:
              'print("repo ok")')
     assert ".cuda()" not in s and '"cuda"' not in s, s[:200]
     c.source = s
+
+# ft-оценка: чанки по 500 с прогрессом + сохранение после каждого теста (защита от обрыва сессии)
+for c in nb.cells:
+    if c.cell_type == "code" and "res_ft = eval_all(trainer, tests)" in c.source:
+        c.source = '''trainer = PoetryTrainer(model_id=CFG["model_poetry_final"])
+res_ft = {}
+out_p = Path(CFG["drive_root"]) / CFG["results_poetry_ft"]
+for name, pairs in tests.items():
+    srcs = [s for s, _ in pairs]; refs = [r for _, r in pairs]
+    hyps = []
+    for i in range(0, len(srcs), 500):
+        hyps += trainer.translate(srcs[i:i+500])
+        print(f"{name}: {min(i+500, len(srcs))}/{len(srcs)}", flush=True)
+    res_ft[name] = compute_bleu(hyps, refs)["bleu"]
+    print("BLEU", name, res_ft[name], flush=True)
+    out_p.write_text(json.dumps(res_ft, ensure_ascii=False, indent=2))
+    (Path(CFG["drive_root"]) / f"hyps_poetry_{name}.json").write_text(json.dumps(hyps, ensure_ascii=False))
+print(res_ft)'''
+
 p = root / "notebooks/lab5_part1_eval_cpu.ipynb"
 nbformat.write(nb, p)
 print("wrote", p, len(nb.cells), "cells")
